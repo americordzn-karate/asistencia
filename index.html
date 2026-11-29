@@ -679,6 +679,12 @@ Acerca tu tarjeta o muestra tu QR
 
     </div>
 
+    <!-- Aviso de visita: aparece solo si el alumno pertenece a otra sucursal -->
+    <div id="avisoVisita" style="display:none; margin-top:14px; padding:12px 22px; border-radius:12px; background:#ffcc00; color:#111; font-weight:bold; text-align:center; max-width:92%; box-shadow:0 0 22px rgba(255,204,0,0.55);">
+        <div style="font-size:26px; letter-spacing:1px;">🥋 ¡BIENVENIDO, VISITANTE!</div>
+        <div id="avisoVisitaOrigen" style="font-size:20px; margin-top:4px;"></div>
+    </div>
+
     <!-- Lienzo oculto usado solo para procesar la imagen, nunca se muestra -->
     <canvas id="canvasQR" style="display:none;"></canvas>
 
@@ -721,6 +727,10 @@ const URL_SCRIPT =
 "https://script.google.com/macros/s/AKfycbwX5w8iiwkJVbGtpz-5f20U9jue2MC0vouE3blkHXo9CIMqg9bvCZrAYE8WKxH4gXGWzg/exec";
 
 
+
+// Token de la sucursal donde corre esta página (se toma de la dirección: ?t=TOKEN)
+// Si no viene en la dirección, el servidor usa la sucursal del alumno, como antes.
+const TOKEN_SUCURSAL = new URLSearchParams(window.location.search).get("t") || "";
 
 // Control para evitar múltiples lecturas
 
@@ -1140,7 +1150,9 @@ estado.innerHTML="Verificando...";
 
         idAlumno:id,
 
-        confirmado:confirmado===true
+        confirmado:confirmado===true,
+
+        sucursalToken:TOKEN_SUCURSAL
 
     })
 
@@ -1251,6 +1263,8 @@ function mostrarResultado(datos, omitirCumple){
 
        mostrarFotoAlumno();
 
+       mostrarAvisoVisita(datos);
+
 
 
     }
@@ -1317,6 +1331,33 @@ function mostrarResultado(datos, omitirCumple){
 
 /*
 ==================================================
+AVISO DE VISITA
+==================================================
+Si el alumno pertenece a otra sucursal, se muestra un aviso
+amarillo con el nombre de su sucursal de origen.
+*/
+
+function mostrarAvisoVisita(datos){
+
+    const aviso = document.getElementById("avisoVisita");
+
+    if(datos.visita){
+
+        document.getElementById("avisoVisitaOrigen").textContent =
+            datos.sucursalAlumno ? ("Alumno de: " + datos.sucursalAlumno) : "Alumno de otra sucursal";
+
+        aviso.style.display = "block";
+
+    }else{
+
+        aviso.style.display = "none";
+
+    }
+
+}
+
+/*
+==================================================
 ALERTA DE PAGO PENDIENTE
 ==================================================
 */
@@ -1364,6 +1405,8 @@ function confirmarPagoPendiente(){
 function volverEsperando(){
 
     iconoNFC.style.display="block";
+
+    document.getElementById("avisoVisita").style.display="none";
 
     marcaFoto++;
     salirModoNFC();
