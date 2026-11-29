@@ -1864,17 +1864,17 @@ const DEPURAR_ROSTRO = PARAMS_ROSTRO.get("debug") === "si";
 // ---------- AJUSTES (puede modificarlos) ----------
 // Distancia máxima para aceptar una coincidencia. Más baja = más estricto
 // (menos errores, pero a veces no reconoce). Valores típicos: 0.45 a 0.60.
-const ROSTRO_DISTANCIA_MAX = 0.50;
+const ROSTRO_DISTANCIA_MAX = 0.57;
 // El mejor candidato debe ser al menos esto más parecido que el segundo.
 // Más alto = evita confundir hermanos o alumnos parecidos.
-const ROSTRO_MARGEN_MIN = 0.07;
+const ROSTRO_MARGEN_MIN = 0.05;
 // Cuántas lecturas seguidas deben dar el mismo alumno antes de registrar.
 const ROSTRO_CUADROS_CONFIRMAR = 1;
 // Cada cuántos milisegundos se analiza la cámara.
 const ROSTRO_INTERVALO_MS = 350;
 // Tamaño mínimo del rostro (fracción del ancho de la imagen). Evita
 // registrar a quien está lejos, en la fila.
-const ROSTRO_TAMANO_MIN = 0.22;
+const ROSTRO_TAMANO_MIN = 0.17;
 // Tiempo (ms) durante el cual no se vuelve a registrar al mismo alumno
 // por rostro, para que no vea "ya registró" si sigue frente a la cámara.
 const ROSTRO_ESPERA_MISMO_ALUMNO_MS = 15000;
